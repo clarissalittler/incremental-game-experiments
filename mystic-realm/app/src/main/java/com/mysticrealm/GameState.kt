@@ -24,7 +24,7 @@ data class GeneratorState(
     val currentCost: Double = generator.baseCost
 ) {
     fun getCost(): Double {
-        return generator.baseCost * (1.15.pow(count))
+        return generator.baseCost * pow(1.15, count.toDouble())
     }
 
     fun getProduction(): Double {
