@@ -5,7 +5,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import kotlin.math.pow
 
 class GameViewModel : ViewModel() {
     private val _gameState = MutableStateFlow(
@@ -57,7 +56,7 @@ class GameViewModel : ViewModel() {
 
             // Calculate how many we can afford
             while (purchased < 100) {
-                val cost = generatorState.generator.baseCost * pow(1.15, count.toDouble())
+                val cost = generatorState.generator.baseCost * Math.pow(1.15, count.toDouble())
                 if (remainingEssence >= cost) {
                     remainingEssence -= cost
                     count++

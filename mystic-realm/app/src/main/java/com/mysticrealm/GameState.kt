@@ -1,7 +1,5 @@
 package com.mysticrealm
 
-import kotlin.math.pow
-
 data class Generator(
     val name: String,
     val baseCost: Double,
@@ -24,7 +22,7 @@ data class GeneratorState(
     val currentCost: Double = generator.baseCost
 ) {
     fun getCost(): Double {
-        return generator.baseCost * pow(1.15, count.toDouble())
+        return generator.baseCost * Math.pow(1.15, count.toDouble())
     }
 
     fun getProduction(): Double {
